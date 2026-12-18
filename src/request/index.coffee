@@ -11,7 +11,7 @@ rules = Athena.make
 
   equal: ( a, b ) -> a.equal b
 
-rules     
+rules
 
   .condition
     name: "has resource"
@@ -24,7 +24,7 @@ rules
   .condition
     name: "has content-type"
     run: -> ( @input.headers?[ "content-type" ])?
-  
+
   .condition
     name: "has accept"
     run: -> ( @input.headers?[ "accept" ])?
@@ -66,7 +66,7 @@ rules
     ]
     run: do ({ schemes } = {}) ->
       schemes = ( specifiers ) ->
-        new Set specifiers.map ( specifier ) -> 
+        new Set specifiers.map ( specifier ) ->
           specifier.challenge.scheme
       ->
         specified = schemes @input.authorization
@@ -83,8 +83,8 @@ rules
       authorization = @working.headers.get "authorization"
       @working
         .authorization
-        .some ( specifier ) -> 
-          specifier?.challenge?.scheme == authorization.scheme 
+        .some ( specifier ) ->
+          specifier?.challenge?.scheme == authorization.scheme
 
   .condition
     name: "unsupported content-type"
@@ -95,14 +95,14 @@ rules
     ]
 
     run: ->
-      types = Scout.types [ 
+      types = Scout.types [
         @input.resource.name
         @output.method
         "request"
       ], @_.api
-      ! Accept
+      !Accept
         .make types
-        .supported @working.headers.get "content-type"    
+        .supported @working.headers.get "content-type"
 
   .action
     name: "load api"
@@ -121,17 +121,17 @@ rules
     name: "set content-type"
     when: [
       "has content"
-      "!has content-type" 
+      "!has content-type"
       "method ready"
       "api ready"
     ]
     run: ->
-      types = Scout.types [ 
+      types = Scout.types [
         @input.resource.name
         @output.method
         "request"
       ], @_.api
-      @working.headers.set "content-type", types[0]
+      @working.headers.set "content-type", types[ 0 ]
       @output.headers = @working.headers.data
 
   .action
@@ -143,7 +143,7 @@ rules
     ]
     run: ->
       try
-        types = Scout.types [ 
+        types = Scout.types [
           @input.resource.name
           @output.method
           "response"
@@ -153,11 +153,11 @@ rules
 
   .action
     name: "set authorization specifiers"
-    when: [ 
+    when: [
       "!authorization specifier ready"
       "method ready"
-      "api ready" 
-    ]    
+      "api ready"
+    ]
     run: ->
       schemes = Scout.authorization [
         @input.resource.name
@@ -193,7 +193,7 @@ rules
     name: "throw unsupported authorization header"
     when: [ "!supported authorization header" ]
     run: -> @throw new Error "sublime: unsupported authorization header"
-    
+
   .action
     name: "throw unsupported content-type"
     when: [ "unsupported content-type" ]

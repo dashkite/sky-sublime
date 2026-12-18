@@ -29,14 +29,14 @@ do ->
 
   listener = await server()
 
-  print await test "Sky Sublime", 
+  print await test "Sky Sublime",
 
     await do ->
 
       authorizers = Sierra.make()
-      authorizers.add "foo", 
+      authorizers.add "foo",
         matches: -> true
-        get: -> 
+        get: ->
           scheme: "foo"
           token: "123"
       await Registry.set "authorizers", authorizers
@@ -49,10 +49,10 @@ do ->
 
         .apply
 
-          "Sky Locator": 
+          "Sky Locator":
             "*": ({ input }) ->
               Locator.decode input
-              
+
           "Sky Request":
             "*": ({ input }) ->
               Request.Builder

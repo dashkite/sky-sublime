@@ -12,7 +12,7 @@ rules = Athena.make
   clone: ( state ) -> state.clone()
 
   equal: ( a, b ) -> a.equal b
-          
+
 rules
 
   .condition
@@ -36,7 +36,7 @@ rules
     name: "has method"
     when: [ "request ready" ]
     run: -> @output.request?.method?
-  
+
   .condition
     name: "api ready"
     run: -> @_.api?
@@ -55,12 +55,12 @@ rules
       "api ready"
     ]
     run: ->
-      types = Scout.types [ 
+      types = Scout.types [
         @input.request.resource.name
         @output.request.method
         "response"
       ], @_.api
-      @working.headers.set "content-type", types[0]
+      @working.headers.set "content-type", types[ 0 ]
       @output.headers = @working.headers.data
 
 export default rules
